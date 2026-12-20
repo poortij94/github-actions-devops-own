@@ -4,11 +4,6 @@ name: Terraform Dev Deployment
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
-    paths:
-      - 'terraform/**'
 
 permissions:
   id-token: write
@@ -19,6 +14,9 @@ jobs:
     runs-on: ubuntu-latest
 
     environment: dev
+    concurrency:
+      group: terraform-assignment-1-dev
+      cancel-in-progress: false
 
     defaults:
       run:
@@ -60,5 +58,6 @@ jobs:
         run: terraform plan -input=false -out=tfplan
 
       - name: Terraform apply
-        if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main'
         run: terraform apply -input=false -auto-approve tfplan
+      - name: Terraform Output
+        run: terraform output
