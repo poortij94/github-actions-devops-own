@@ -9,13 +9,7 @@ terraform {
     }
   }
 
-
-provider "azurerm" {
-  features {}
-
-  subscription_id = var.subscription_id
-}
- backend "azurerm" {
+  backend "azurerm" {
     resource_group_name  = "rg-azure-devops-tfstate"
     storage_account_name = "sttfstatezgzvcd"
     container_name       = "tfstate"
@@ -23,3 +17,10 @@ provider "azurerm" {
 
     use_azuread_auth = true
   }
+}
+
+provider "azurerm" {
+  features {}
+
+  subscription_id = var.subscription_id
+}
