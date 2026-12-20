@@ -1,4 +1,3 @@
-
 terraform {
   required_version = ">= 1.5.0"
 
@@ -14,13 +13,11 @@ terraform {
     storage_account_name = "sttfstatezgzvcd"
     container_name       = "tfstate"
     key                  = "assignment-1-dev.tfstate"
-
-    use_azuread_auth = true
+    use_azuread_auth     = true
   }
 }
 
 provider "azurerm" {
   features {}
-
   subscription_id = var.subscription_id
 }
