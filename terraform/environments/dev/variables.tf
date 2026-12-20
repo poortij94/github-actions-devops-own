@@ -1,30 +1,15 @@
 
 variable "resource_group_name" {
-  description = "Resource group"
+  description = "Name of the Azure Resource Group"
   type        = string
 }
 
-
-variable "location"
-{
-description = "location"
+variable "location" {
+  description = "Azure region"
   type        = string
 }
 
-variable "subscription_id"
-{
-description = "subscription id"
+variable "subscription_id" {
+  description = "Azure Subscription ID"
   type        = string
-}
-
-variable "environment" {
-  description = "Deployment environment"
-  type        = string
-
-}
-
-variable "project_name" {
-  description = "Project name"
-  type        = string
-  default     = "terraform-practice"
 }
