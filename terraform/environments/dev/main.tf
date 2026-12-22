@@ -21,9 +21,6 @@ resource "azurerm_storage_account" "storage" {
   account_replication_type = var.storage_replication_type
 
   min_tls_version                 = "TLS1_2"
-  enable_https_traffic_only       = true
-  allow_nested_items_to_be_public = false
-
 }
 
 # Azure Blob Container
