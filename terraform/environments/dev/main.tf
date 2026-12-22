@@ -3,20 +3,11 @@ resource "azurerm_resource_group" "this" {
   location = var.location
 }
 
-# Common tags
 
-locals {
-  common_tags = {
-    project     = var.project_name
-    environment = var.environment
-    managed_by  = "Terraform"
-    owner       = "DevOps"
-  }
-}
 
 # Existing Resource Group
 
-data "azurerm_resource_group" "existing" {
+data "azurerm_resource_group" "this" {
   name = var.resource_group_name
 }
 
@@ -25,8 +16,8 @@ data "azurerm_resource_group" "existing" {
 resource "azurerm_storage_account" "storage" {
 
   name                = var.storage_account_name
-  resource_group_name = data.azurerm_resource_group.existing.name
-  location            = data.azurerm_resource_group.existing.location
+  resource_group_name = data.azurerm_resource_group.this.name
+  location            = data.azurerm_resource_group.this.location
 
   account_tier             = "Standard"
   account_replication_type = var.storage_replication_type
