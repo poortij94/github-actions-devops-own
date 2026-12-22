@@ -13,7 +13,7 @@ data "azurerm_resource_group" "this" {
 
 # Azure Storage Account
 
-resource "azurerm_storage_account" "this" {
+resource "azurerm_storage_account" "storage" {
   name                     = var.storage_account_name
   resource_group_name      = azurerm_resource_group.this.name
   location                 = azurerm_resource_group.this.location
@@ -31,6 +31,6 @@ resource "azurerm_storage_account" "this" {
 resource "azurerm_storage_container" "container" {
 
   name                  = var.container_name
-  storage_account_id    = azurerm_storage_account.this.id
+  storage_account_id    = azurerm_storage_account.storage.id
   container_access_type = "private"
 }
