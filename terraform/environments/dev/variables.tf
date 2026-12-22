@@ -12,6 +12,9 @@ variable "subscription_id" {
   description = "Azure Subscription ID"
   type        = string
 }
+variable "storage_account_name" {
+  type = string
+}
 variable "storage_replication_type" {
   description = "Storage replication type"
   type        = string
