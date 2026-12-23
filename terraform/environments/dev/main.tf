@@ -50,4 +50,5 @@ module "linux_vm" {
   ssh_allowed_source_cidr = var.ssh_allowed_source_cidr
 
   tags = local.common_tags
+  depends_on = [azurerm_resource_group.this]
 }
