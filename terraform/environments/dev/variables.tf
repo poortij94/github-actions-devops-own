@@ -1,47 +1,63 @@
+# Common variables
+
 variable "resource_group_name" {
-  description = "Name of the Azure Resource Group"
-  type        = string
+  type = string
 }
 
 variable "location" {
-  description = "Azure region"
-  type        = string
+  type = string
 }
 
-variable "subscription_id" {
-  description = "Azure Subscription ID"
-  type        = string
+variable "environment" {
+  type = string
 }
+
+variable "project_name" {
+  type = string
+}
+
+# Storage Account variables
+
 variable "storage_account_name" {
   type = string
 }
+
 variable "storage_replication_type" {
-  description = "Storage replication type"
-  type        = string
-  default     = "LRS"
-
-  validation {
-    condition = contains(
-      ["LRS", "ZRS", "GRS", "GZRS"],
-      var.storage_replication_type
-    )
-
-    error_message = "Use LRS, ZRS, GRS, or GZRS."
-  }
+  type    = string
+  default = "LRS"
 }
 
 variable "container_name" {
-  description = "Blob Container name"
-  type        = string
-  default     = "appdata"
+  type = string
+}
 
-  validation {
-    condition = (
-      length(var.container_name) >= 3 &&
-      length(var.container_name) <= 63 &&
-      can(regex("^[a-z0-9]+(-[a-z0-9]+)*$", var.container_name))
-    )
+# VM variables
 
-    error_message = "Container name must be 3-63 characters, lowercase letters, numbers, and hyphens."
-  }
+variable "vm_size" {
+  type    = string
+  default = "Standard_B2s"
+}
+
+variable "admin_username" {
+  type    = string
+  default = "azureadmin"
+}
+
+variable "admin_ssh_public_key" {
+  type      = string
+  sensitive = true
+}
+
+variable "vnet_address_space" {
+  type    = list(string)
+  default = ["10.10.0.0/16"]
+}
+
+variable "subnet_address_prefix" {
+  type    = list(string)
+  default = ["10.10.1.0/24"]
+}
+
+variable "ssh_allowed_source_cidr" {
+  type = string
 }
