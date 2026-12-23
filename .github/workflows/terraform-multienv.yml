@@ -1,0 +1,61 @@
+name: Terraform Multi Environment Deployment
+
+on:
+  workflow_dispatch:
+
+  push:
+    branches:
+      - main
+    paths:
+      - 'terraform/modules/**'
+      - 'terraform/environments/**'
+      - '.github/workflows/terraform-*.yml'
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+
+  # 1. DEV Deployment
+
+  deploy-dev:
+    name: Deploy DEV
+
+    uses: ./.github/workflows/terraform-deploy.yml
+
+    with:
+      environment: dev
+      working_directory: terraform/environments/dev
+
+    secrets: inherit
+
+  # 2. QA Deployment
+
+  deploy-qa:
+    name: Deploy QA
+
+    needs: deploy-dev
+
+    uses: ./.github/workflows/terraform-deploy.yml
+
+    with:
+      environment: qa
+      working_directory: terraform/environments/qa
+
+    secrets: inherit
+
+  # 3. PROD Deployment
+
+  deploy-prod:
+    name: Deploy PROD
+
+    needs: deploy-qa
+
+    uses: ./.github/workflows/terraform-deploy.yml
+
+    with:
+      environment: prod
+      working_directory: terraform/environments/prod
+
+    secrets: inherit
