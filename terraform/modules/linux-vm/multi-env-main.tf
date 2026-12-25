@@ -1,4 +1,4 @@
-
+## Notice that we do not need depends_on here. The module creates its own Resource Group and its internal resources reference that Resource Group, so Terraform automatically determines the dependency order.
 locals {
   name_prefix = "${var.project_name}-${var.environment}"
 
