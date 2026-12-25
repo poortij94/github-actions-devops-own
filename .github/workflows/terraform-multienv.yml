@@ -22,7 +22,7 @@ jobs:
   deploy-dev:
     name: Deploy DEV
 
-    uses: ./.github/workflows/terraform-deploy.yml
+    uses: ./.github/workflows/terraform-multienv-resuable-deploy.yml
 
     with:
       environment: dev
@@ -37,7 +37,7 @@ jobs:
 
     needs: deploy-dev
 
-    uses: ./.github/workflows/terraform-deploy.yml
+    uses: ./.github/workflows/terraform-multienv-resuable-deploy.yml
 
     with:
       environment: qa
@@ -52,7 +52,7 @@ jobs:
 
     needs: deploy-qa
 
-    uses: ./.github/workflows/terraform-deploy.yml
+    uses: ./.github/workflows/terraform-multienv-resuable-deploy.yml
 
     with:
       environment: prod
