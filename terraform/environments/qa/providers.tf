@@ -13,7 +13,7 @@ terraform {
     resource_group_name  = "rg-azure-devops-tfstate"
     storage_account_name = "sttfstatezgzvcd"
     container_name       = "tfstate"
-    key                  = "assignment-1-dev.tfstate"
+    key                  = "assignment-1-qa.tfstate"
     use_azuread_auth     = true
   }
 }
